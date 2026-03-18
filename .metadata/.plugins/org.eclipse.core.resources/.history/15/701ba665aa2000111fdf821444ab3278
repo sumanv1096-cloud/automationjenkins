@@ -1,0 +1,35 @@
+package seleniumpractice;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class checkbox {
+
+	public static  void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new ChromeDriver();
+		driver.get("https://testautomationpractice.blogspot.com/");
+		driver.manage().window().maximize();
+		driver.findElement(By.id("female")).click();
+		
+		//driver.findElement(By.id("female")).click();
+		
+		
+		//selecting all checkbox
+		List<WebElement> checkbox1=driver.findElements(By.id("//div[@class='form-group'][4]"));
+		for(int i = 0; i < checkbox1.size(); i++)
+			
+		{
+		    checkbox1.get(i).click();
+		    Thread.sleep(4000);
+		}
+		
+		//}
+	}
+}
+
+

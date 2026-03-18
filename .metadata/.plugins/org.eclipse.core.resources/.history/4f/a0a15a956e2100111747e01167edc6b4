@@ -1,0 +1,27 @@
+package seleniumpractice;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class datepicker {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new ChromeDriver();
+		driver.get("https://demo.automationtesting.in/Datepicker.html");
+		driver.manage().window().maximize();
+		driver.findElement(By.className("col-xs-1")).click();
+		 String month="May";
+		 String year="2026";
+		WebElement  mon=driver.findElement(By.className("ui-datepicker-month"));
+		WebElement yr=driver.findElement(By.className("ui-datepicker-year"));
+		
+		if(!month.equals(mon.getText()) && !year.equals(yr.getText())) {
+			Thread.sleep(4000);
+		    driver.findElement(By.className("ui-datepicker-next ui-corner-all")).click();
+		}
+	}
+
+}
